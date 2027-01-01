@@ -1,9 +1,23 @@
 # PICO-DIRTYJTAG
-
 This code allows the Pico to become a JTAG cable.  It uses the PIO unit to produce and capture the JTAG signals.  This is a port of the excellent [DirtyJtag project](https://github.com/jeanthom/DirtyJTAG)
 
 An additional feature provides a bridge to an external UART.  This is often useful when the target provides debugging output or a console over a UART.
 
+# FORK's additional functionality
+Adds a serial shell for MUX and a neopixel control 
+1:4 mux, 2 select lines and a EN line with one Neopixel on NEOPIX pin
+set_mux <channel> : sets a particular channel active using the select pins (needs to be in reset state to set else error)
+reset_mux : called to set MUX channels into Hi-Z state for JTAG safety (TMUX1574 or compatible MUX)
+set_neopix <0xGGRRBB | RRRGGGBB> : set pixel colour to HEX 24bit value or RGB332 format byte
+reset_neopix : resets neopixel to off
+
+Default RP-2040-Zero board build
+NEOPIX - GPIO16
+MUX_EN - GPIO9
+MUX_SEL0 - GPIO10
+MUX_SEL1 - GPIO11
+
+test python scripts automatically tests mux and rgb functions
 ## Pinout
 
 ![Pinout image](doc/detailed_pinout.png)
