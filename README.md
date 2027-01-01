@@ -8,7 +8,7 @@ Adds a serial shell for MUX and a neopixel control
 
 1:4 mux, 2 select lines and a EN line with one Neopixel on NEOPIX pin
 
-set_mux <channel> : sets a particular channel active using the select pins (needs to be in reset state to set else error)
+set_mux <channel 0-3> : sets a particular channel active using the select pins (needs to be in reset state to set else error)
 reset_mux : called to set MUX channels into Hi-Z state for JTAG safety (TMUX1574 or compatible MUX)
 set_neopix <0xGGRRBB | RRRGGGBB> : set pixel colour to HEX 24bit value or RGB332 format byte
 reset_neopix : resets neopixel to off
