@@ -48,7 +48,7 @@
 //#define BOARD_TYPE BOARD_SPOKE_RP2040
 //#define BOARD_TYPE BOARD_WERKZEUG
 //#define BOARD_TYPE BOARD_QMTECH_RP2040_DAUGHTERBOARD
-//#define BOARD_TYPE BOARD_RP2040_ZERO
+#define BOARD_TYPE BOARD_RP2040_ZERO
 
 #ifndef BOARD_TYPE
 #define BOARD_TYPE BOARD_PICO
@@ -78,7 +78,7 @@
 #define PIN_LED_ERROR  25
 #define PIN_LED_RX     25
 
-#define CDC_UART_INTF_COUNT 2
+#define CDC_UART_INTF_COUNT 0
 #define PIN_UART0 uart0
 #define PIN_UART0_TX    12
 #define PIN_UART0_RX    13
@@ -199,13 +199,20 @@
 #define PIN_LED_ERROR  29
 #define PIN_LED_RX     29
 
-#define CDC_UART_INTF_COUNT 2
+#define CDC_UART_INTF_COUNT 0
 #define PIN_UART0       uart0
 #define PIN_UART0_TX    12
 #define PIN_UART0_RX    13
 #define PIN_UART1       uart1
 #define PIN_UART1_TX    8
 #define PIN_UART1_RX    9
+
+// Control shell (mux + neopixel) on the single CDC interface
+#define CTRL_SHELL_EN   1
+#define PIN_NEOPIX      16
+#define PIN_MUX_SEL0    10
+#define PIN_MUX_SEL1    11
+#define PIN_MUX_EN      9
 
 
 #endif // BOARD_TYPE

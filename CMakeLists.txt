@@ -68,6 +68,8 @@ add_executable(dirtyJtag
 		usb_descriptors.c
 		pio_jtag.c
         cdc_uart.c
+        cdc_shell.c
+        ctrl_hw.c
 		get_serial.c
 		cmd.c
         led.c
@@ -77,6 +79,7 @@ target_include_directories(dirtyJtag PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 #target_compile_definitions(dirtyJtag PRIVATE SYS_CLK_MHZ=200)
 
 pico_generate_pio_header(dirtyJtag ${CMAKE_CURRENT_LIST_DIR}/jtag.pio)
+pico_generate_pio_header(dirtyJtag ${CMAKE_CURRENT_LIST_DIR}/ws2812.pio)
 
 pico_set_program_name(dirtyJtag "dirtyJtag")
 pico_set_program_version(dirtyJtag "0.1")

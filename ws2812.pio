@@ -1,0 +1,52 @@
+;/*
+; * WS2812 driver for pico-dirtyJTAG-muxed
+; *
+; * Bit period: 800 ns using clkdiv = 2 on a 125 MHz system clock
+; *   PIO clock = 62.5 MHz -> 16 ns per cycle -> 50 cycles per bit
+; *
+; * T1: high time for a 0 bit       (16 cycles = 256 ns)
+; * T2: extra high time for a 1 bit (16 cycles = 256 ns)
+; * T3: low time before next bit    (16 cycles = 256 ns)
+; * T4: extra low cycles            ( 2 cycles =  32 ns)
+; * A 0 bit is high for T1, a 1 bit is high for T1 + T2.
+; */
+
+.pio_version 0
+
+.program ws2812
+.side_set 1
+
+.define public T1 16
+.define public T2 16
+.define public T3 16
+.define public T4 2
+
+.wrap_target
+bitloop:
+    nop            side 0 [T4 - 1] ; extra low cycles common to both paths
+    out x, 1       side 0 [T3 - 1] ; Side-set still takes place when instruction stalls
+    jmp !x do_zero side 1 [T1 - 1] ; Branch on the bit we shifted out. Positive pulse
+do_one:
+    jmp  bitloop   side 1 [T2 - 1] ; Continue driving high, for a long pulse
+do_zero:
+    nop            side 0 [T2 - 1] ; Or drive low, for a short pulse
+.wrap
+
+% c-sdk {
+#include "hardware/pio.h"
+
+static inline void ws2812_program_init(PIO pio, uint sm, uint offset, uint pin) {
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, true);
+    pio_sm_set_pins_with_mask(pio, sm, 0, 1u << pin);
+
+    pio_sm_config c = ws2812_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, pin);
+    sm_config_set_out_shift(&c, false, true, 24);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
+    sm_config_set_clkdiv(&c, 2.0f);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}

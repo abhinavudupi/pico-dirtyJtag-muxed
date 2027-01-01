@@ -67,12 +67,16 @@
 //------------- CLASS -------------//
 #define CFG_TUD_HID             0
 
-#define CFG_TUD_CDC CDC_UART_INTF_COUNT
+#if CTRL_SHELL_EN
+#define CFG_TUD_CDC             1
+#else
+#define CFG_TUD_CDC             0
+#endif
 #define CFG_TUD_MSC             0
 #define CFG_TUD_MIDI            0
 #define CFG_TUD_VENDOR          1
 
-#if ( CDC_UART_INTF_COUNT > 0 )
+#if ( CFG_TUD_CDC > 0 )
 #define CFG_TUD_CDC_RX_BUFSIZE    256
 #define CFG_TUD_CDC_TX_BUFSIZE    256
 #endif
